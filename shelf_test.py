@@ -7,7 +7,7 @@ entry = {
     "anime_id": "46474",
     "title": "Sousou no Frieren",
     "poster": None,
-    "status": "finished",
+    "status": "want to watch",
     "rating": 5,
     "opinion": "Test opinion",
 }
