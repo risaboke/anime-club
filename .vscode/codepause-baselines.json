@@ -1,7 +1,7 @@
 {
   "c:\\Users\\HP\\anime-club\\requirements.txt": 14,
   "c:\\Users\\HP\\anime-club\\.vscode\\settings.json": 3,
-  "c:\\Users\\HP\\anime-club\\app.py": 246,
+  "c:\\Users\\HP\\anime-club\\app.py": 327,
   "c:\\Users\\HP\\anime-club\\db_test.py": 19,
   "c:\\Users\\HP\\anime-club\\env_check.py": 9,
   "c:\\Users\\HP\\anime-club\\kitsu_test.py": 12,
@@ -10,5 +10,6 @@
   "c:\\Users\\HP\\anime-club\\.env": 4,
   "c:\\Users\\HP\\anime-club\\schema.sql": 25,
   "c:\\Users\\HP\\anime-club\\templates\\index.html": 178,
-  "c:\\Users\\HP\\anime-club\\vote_test.py": 0
+  "c:\\Users\\HP\\anime-club\\vote_test.py": 0,
+  "c:\\Users\\HP\\anime-club\\.vscode\\codepause-baselines.json": 14
 }
