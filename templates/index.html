@@ -48,6 +48,11 @@
         .card button {
             margin-top: 6px;
         }
+        #shelf-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
     </style>
 </head>
 <body>
@@ -78,6 +83,9 @@
     <h2>Votes for the next month</h2>
     <button id="votes-button">Show votes</button>
     <div id="votes-list"></div>
+    <h2>My shelf</h2>
+    <button id="shelf-button">Show my shelf</button>
+    <div id="shelf-list"></div>
     <script>
         const searchBox = document.getElementById("search-box");
         const searchButton = document.getElementById("search-button");
@@ -89,6 +97,8 @@
         const memberBox = document.getElementById("member-box");
         const votesButton = document.getElementById("votes-button");
         const votesList = document.getElementById("votes-list");
+        const shelfButton = document.getElementById("shelf-button");
+        const shelfList = document.getElementById("shelf-list");
 
         async function searchAnime() {
             const title = searchBox.value.trim();
@@ -227,6 +237,70 @@
             }
         }
 
+        async function loadShelf() {
+            const member = memberBox.value.trim();
+            if (member === "") {
+                shelfList.textContent = "Type your name at the top first";
+                return;
+            }
+
+            shelfList.textContent = "Loading...";
+            try {
+                const response = await fetch("/api/shelf?member=" + encodeURIComponent(member));
+                const data = await response.json();
+
+                if (!response.ok) {
+                    shelfList.textContent = data.error;
+                    return;
+                }
+
+                if (data.length === 0) {
+                    shelfList.textContent = "Your shelf is empty. Save an anime from the search results";
+                    return;
+                }
+
+                shelfList.textContent = "";
+                for (const item of data) {
+                    const entry = document.createElement("div");
+                    entry.className = "card";
+
+                    const heading = document.createElement("h2");
+                    heading.textContent = item.title;
+                    entry.appendChild(heading);
+
+                    if (item.poster) {
+                        const picture = document.createElement("img");
+                        picture.src = item.poster;
+                        picture.alt = "Poster for " + item.title;
+                        entry.appendChild(picture);
+                    }
+
+                    const status = document.createElement("p");
+                    status.textContent = "Status: " + item.status;
+                    entry.appendChild(status);
+
+                    const rating = document.createElement("p");
+                    if (item.rating === null) {
+                        rating.textContent = "My rating: none yet";
+                    } else {
+                        rating.textContent = "My rating: " + item.rating + " /5";
+                    }
+                    entry.appendChild(rating);
+
+                    if (item.opinion) {
+                        const opinion = document.createElement("p");
+                        opinion.textContent = "My opinion: " + item.opinion;
+                        entry.appendChild(opinion);
+                    }
+
+                    shelfList.appendChild(entry);
+                }
+            } catch (error) {
+                console.error("Shelf error:", error);
+                shelfList.textContent = "Something went wrong. Try again";
+            }
+        }
+
         function showAnime(anime) {
             const card = document.createElement("div");
             card.className = "card"
@@ -322,7 +396,7 @@
 
             const opinionBox = document.createElement("textarea");
             opinionBox.placeholder = "Your opinion (optional)";
-            opinionBox.maxlength = 1000;
+            opinionBox.maxLength = 1000;
             card.appendChild(opinionBox);
 
             const saveButton = document.createElement("button");
@@ -341,11 +415,12 @@
 
         searchButton.addEventListener("click", searchAnime);
         searchBox.addEventListener("keydown", function (event) {
-        votesButton.addEventListener("click", loadVotes);
             if (event.key === "Enter") {
                 searchAnime();
             }
         });
+        votesButton.addEventListener("click", loadVotes);
+        shelfButton.addEventListener("click", loadShelf);
     </script>
 </body>
 </html>
