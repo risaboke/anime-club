@@ -40,6 +40,14 @@
         .member-row{
             margin-bottom: 8px;
         }
+        .card select, .card textarea {
+            width: 100%;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+        .card button {
+            margin-top: 6px;
+        }
     </style>
 </head>
 <body>
@@ -186,6 +194,39 @@
             }
         }
 
+        async function saveToShelf(anime, statusPick, ratingPick, opinionBox, shelfMessage) {
+            const member = memberBox.value.trim();
+            if (member === "") {
+                shelfMessage.textContent = "Type your name at the top first";
+                return;
+            }
+
+            let rating = null;
+            if (ratingPick.value !== "") {
+                rating = Number(ratingPick.value);
+            }
+
+            shelfMessage.textContent = "Saving...";
+            try {
+                const result = await sendJson("/api/shelf", {
+                    member_name: member,
+                    anime_id: anime.id,
+                    title: anime.title,
+                    poster: anime.poster,
+                    status: statusPick.value,
+                    rating: rating,
+                    opinion: opinionBox.value.trim(),
+                });
+                if (result.ok) {
+                    shelfMessage.textContent = result.data.message;
+                } else {
+                    shelfMessage.textContent = result.data.error;
+                }
+            } catch (error) {
+                shelfMessage.textContent = "Something went wrong. Try again";
+            }
+        }
+
         function showAnime(anime) {
             const card = document.createElement("div");
             card.className = "card"
@@ -250,6 +291,49 @@
 
             voteButton.addEventListener("click", function () {
                 voteFor(anime, cardMessage);
+            });
+
+            const shelfTitle = document.createElement("p");
+            shelfTitle.textContent = "Add to my shelf:";
+            card.appendChild(shelfTitle);
+
+            const statusPick = document.createElement("select");
+            const statusOptions = ["want to watch", "watching", "finished"];
+            for (const option of statusOptions) {
+                const choice = document.createElement("option");
+                choice.value = option;
+                choice.textContent = option;
+                statusPick.appendChild(choice);
+            }
+            card.appendChild(statusPick);
+
+            const ratingPick = document.createElement("select");
+            const noRating = document.createElement("option");
+            noRating.value = "";
+            noRating.textContent = "No rating";
+            ratingPick.appendChild(noRating);
+            for (let number = 1; number <= 5; number++) {
+                const choice = document.createElement("option");
+                choice.value = String(number);
+                choice.textContent = number + " /5";
+                ratingPick.appendChild(choice);
+            }
+            card.appendChild(ratingPick);
+
+            const opinionBox = document.createElement("textarea");
+            opinionBox.placeholder = "Your opinion (optional)";
+            opinionBox.maxlength = 1000;
+            card.appendChild(opinionBox);
+
+            const saveButton = document.createElement("button");
+            saveButton.textContent = "Save to shelf";
+            card.appendChild(saveButton);
+
+            const shelfMessage = document.createElement("p");
+            card.appendChild(shelfMessage);
+
+            saveButton.addEventListener("click", function () {
+                saveToShelf(anime, statusPick, ratingPick, opinionBox, shelfMessage);
             });
 
             resultsDiv.appendChild(card);
