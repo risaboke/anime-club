@@ -67,6 +67,9 @@
     </div>
     <p id="message"></p>
     <div id="results"></div>
+    <h2>Votes for the next month</h2>
+    <button id="votes-button">Show votes</button>
+    <div id="votes-list"></div>
     <script>
         const searchBox = document.getElementById("search-box");
         const searchButton = document.getElementById("search-button");
@@ -76,6 +79,8 @@
         const statusSelect = document.getElementById("status-select");
         const genreBox = document.getElementById("genre-box");
         const memberBox = document.getElementById("member-box");
+        const votesButton = document.getElementById("votes-button");
+        const votesList = document.getElementById("votes-list");
 
         async function searchAnime() {
             const title = searchBox.value.trim();
@@ -150,6 +155,37 @@
             }
         }
 
+        async function loadVotes() {
+            votesList.textContent = "Loading...";
+            try {
+                const response = await fetch("/api/votes");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    votesList.textContent = data.error;
+                    return;
+                }
+
+                if (data.results.length === 0) {
+                    votesList.textContent = "No votes yet for " + data.month + ".";
+                    return;
+                }
+
+                votesList.textContent = "";
+                const heading = document.createElement("p");
+                heading.textContent = "Votes for " + data.month + ":";
+                votesList.appendChild(heading);
+
+                for (const row of data.results) {
+                    const line = document.createElement("p");
+                    line.textContent = row.title + ": " + row.votes + " vote(s)";
+                    votesList.appendChild(line);
+                }
+            } catch (error) {
+                votesList.textContent = "Something went wrong. Try again";
+            }
+        }
+
         function showAnime(anime) {
             const card = document.createElement("div");
             card.className = "card"
@@ -221,6 +257,7 @@
 
         searchButton.addEventListener("click", searchAnime);
         searchBox.addEventListener("keydown", function (event) {
+        votesButton.addEventListener("click", loadVotes);
             if (event.key === "Enter") {
                 searchAnime();
             }
