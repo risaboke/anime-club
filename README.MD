@@ -3,7 +3,7 @@
 Becky's Anime Club is a website for our anime club. Members search for anime, vote for next month's club pick, and keep a personal shelf of what they want to watch, are watching, or have finished.
 
 - **Live (through the load balancer):** http://18.170.28.228:8080
-- **Demo video:** 
+- **Demo video:** https://youtu.be/CFh2znpUTDc
 
 ## Features
 
