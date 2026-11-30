@@ -182,7 +182,7 @@ How it works:
 @media (max-width: 900px) { ... }  /* tablet */
 @media (max-width: 600px) { ... }  /* phone */
 
-- Text in boxes is 16px, so iPhones don't zoom in when you tap a box.
+- Text in boxes is set to 16px, so phones don't have to zoom in when you tap a box.
 
 ![Phone view](Screenshots/phone-view.png)
 
