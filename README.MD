@@ -179,7 +179,12 @@ How it works:
 
 - Two media queries change the layout on smaller screens:
 
-@media (max-width: 900px) { ... }  /* tablet */ | @media (max-width: 600px) { ... }  /* phone */
+`````
+@media (max-width: 900px) { ... }  /* tablet */
+`````
+`````
+@media (max-width: 600px) { ... }  /* phone */
+`````
 
 - Text in boxes is set to 16px, so phones don't have to zoom in when you tap a box.
 
