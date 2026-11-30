@@ -172,9 +172,11 @@
         async function voteFor(anime, cardMessage) {
             const member = memberBox.value.trim();
             if (member === "") {
-                cardMessage.textContent = "Type your name at the top first";
+                cardMessage.textContent = "* Type your name at the top first";
+                cardMessage.style.color = "red";
                 return;
             }
+            cardMessage.style.color = "";
 
             cardMessage.textContent = "Saving your vote...";
             try {
@@ -227,9 +229,11 @@
         async function saveToShelf(anime, statusPick, ratingPick, opinionBox, shelfMessage) {
             const member = memberBox.value.trim();
             if (member === "") {
-                shelfMessage.textContent = "Type your name at the top first";
+                shelfMessage.textContent = "* Type your name at the top first";
+                shelfMessage.style.color = "red";
                 return;
             }
+            shelfMessage.style.color = "";
 
             let rating = null;
             if (ratingPick.value !== "") {
@@ -260,9 +264,11 @@
         async function loadShelf() {
             const member = memberBox.value.trim();
             if (member === "") {
-                shelfList.textContent = "Type your name at the top first";
+                shelfList.textContent = "* Type your name at the top first";
+                shelfList.style.color = "red";
                 return;
             }
+            shelfList.style.color = "";
 
             shelfList.textContent = "Loading...";
             try {
