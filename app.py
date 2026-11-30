@@ -1,6 +1,7 @@
 import os
 import pymysql
 import requests
+import time
 from dotenv import load_dotenv
 from datetime import date
 from flask import Flask, jsonify, request, render_template
@@ -11,6 +12,8 @@ app = Flask(__name__)
 
 KITSU_URL = "https://kitsu.app/api/edge/anime"
 VALID_STATUSES = ["want to watch", "watching", "finished"]
+CACHE_SECONDS = 600
+search_cache = {} #remembers recent searches
 
 def get_connection():
     """Opens a connection to the MySQL database"""
@@ -106,6 +109,27 @@ def search_anime(title):
 
     return results
 
+def search_anime_cached(title):
+    """Returns saved results if this title is searched recently, otherwise it asks Kitsu"""
+    key = title.lower() 
+    now = time.time()
+
+    if key in search_cache:
+        saved = search_cache[key]
+        age = now - saved["time"]
+        if age < CACHE_SECONDS:
+            print("Cache hit:", key)
+            return saved["results"]
+
+    print("Cache miss, asking Kitsu:", key)
+    results = search_anime(title)
+
+    if len(search_cache) > 100:
+            search_cache.clear()
+
+    search_cache[key] = {"time": now, "results": results}
+    return results
+    
 def get_rating(anime):
     """Returns the rating for sorting. A missing rating counts as 0"""
     if anime ["rating"] is None:
@@ -164,7 +188,7 @@ def search ():
     if sort_by not in ["", "rating", "episodes", "title"]:
         return jsonify ({"error": "sort must be rating, episodes, or title"}), 400
     try:
-        results = search_anime(title)
+        results = search_anime_cached(title)
     except requests.exceptions.RequestException:
         return jsonify({"error": "Could not reach Kitsu. Please try again later."}), 503
 
