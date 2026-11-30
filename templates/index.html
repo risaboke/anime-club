@@ -5,13 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Anime Club</title>
     <style>
+        :root {
+                --pink: #E8457A;
+                --dark: #222222;
+            }
         body {
             font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f5f7;
+            color: #222;
+        }
+        .page {
             max-width: 1000px;
             margin: 0 auto;
             padding: 20px;
-            background: #f5f5f7;
-            color: #222;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
         }
         h1 { text-align: center; }
         .controls {
@@ -58,8 +69,135 @@
             font-size: 16px;
             padding: 8px;
         }
+        .site-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark);
+            color: white;
+            padding: 12px 20px;
+        }
+        .logo {
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+        .site-header nav a {
+            margin-left: 14px;
+            font-size: 14px;
+        }
+        .site-header nav a:hover {
+            color: var(--pink);
+        }
+        .hero {
+            background: var(--pink);
+            color: white;
+            padding: 50px 20px;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+        .hero p {
+            text-align: center;
+        }
+        .section-title {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid var(--pink);
+            padding-bottom: 8px;
+        }
+        button {
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .card {
+            border-top: 4px solid var(--pink);
+        }
+        .pink-band {
+            background: var(--pink);
+            color: white;
+        }
+        .pink-band .section-title {
+            border-bottom-color: white;
+        }
+        .pink-band button {
+            background: white;
+            color: var(--pink);
+            font-weight: bold;
+        }
+        .site-footer {
+            background: white;
+            border-top: 6px solid var(--pink);
+        }
+        .footer-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+        .site-footer h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+        .site-footer a {
+            display: block;
+            margin-bottom: 6px;
+        }
+        .site-footer a:hover {
+            color: var(--pink);
+        }
+        .quote {
+            font-style: italic;
+            color: #555;
+        }
+        .copyright {
+            background: var(--pink);
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            padding: 8px;
+        }
+        body, a, button {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2 L2 20 L7 15 L11 23 L14 22 L10 14 L17 14 Z' fill='%23E8457A' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 2 2, auto;
+        }
+        input, textarea {
+            caret-color: #E8457A
+        }
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 14px;
+            z-index: 1000;
+            animation: sparkle-fade 0.8s forwards;
+        }
+        @keyframes sparkle-fade {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(0.3);
+            }
+            to {
+                opacity: 0;
+                transfrom: translateY(20px) scale(0.3);
+            }
+        }
+        @media (max-width: 900px) {
+            #results, #shelf-list {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-columns {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
         @media (max-width: 600px) {
-            body {
+            .page {
                 padding: 10px;
             }
             .controls {
@@ -69,14 +207,38 @@
                 width: 100%;
                 box-sizing: border-box;
             }
-            #results, #shelf-list {
+            #results, #shelf-list, .footer-columns {
                 grid-template-columns: 1fr;
             }
+        .hero h1 {
+            font-size: 1.8rem;
+        }
         }
     </style>
 </head>
 <body>
-    <h1>Anime Club</h1>
+    <header class="site-header">
+        <div class="logo">Becky's ANIME CLUB</div>
+        <nav>
+            <a href="#search-section">Search</a>
+            <a href="#votes-section">Votes</a>
+            <a href="#shelf-section">My Shelf</a>
+        </nav>
+        <nav>
+            <a href="#">WhatsApp</a>
+            <a href="#">Instagram</a>
+            <a href="#">X (Twitter)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Becky's Anime Club</h1>
+        <p>Find an anime, vote for next month's pick, and keep your own shelf</p>
+    </section>
+    <section class="page" id="search-section">
+        <h2 class="section-title">Find an anime</h2>
+        <div class="member-row"></div>
+    </section>
     <div class="member-row">
         <input type="text" id="member-box" placeholder="Your name" maxlength="50">
     </div>
@@ -100,12 +262,42 @@
     </div>
     <p id="message"></p>
     <div id="results"></div>
-    <h2>Votes for the next month</h2>
-    <button id="votes-button">Show votes</button>
-    <div id="votes-list"></div>
-    <h2>My shelf</h2>
+</section>
+    <section class="pink-band" id="votes-section">
+        <div class="page">
+            <h2 class="section-title">Votes for next month</h2>
+            <button id="votes-button">Show votes</button>
+            <div id="votes-list"></div>
+        </div>
+    </section>
+    <section class="page" id="shelf-section">
+    <h2 class="section-title">My shelf</h2>
     <button id="shelf-button">Show my shelf</button>
     <div id="shelf-list"></div>
+    </section>
+    <footer class="site-footer">
+        <div class="page footer-columns">
+            <div>
+                <div class="logo">Becky's ANIME CLUB</div>
+                <p>Come watch with us! &lt;3</p>
+                <a href="#">WhatsApp Group</a>
+                <a href="#">Instragram Channel</a>
+                <a href="#">X (Twitter)</a>
+            </div>
+            <div>
+                <h3>Word from the founder</h3>
+                <p class="quote">Love y'all for choosing this, mwah</p>
+                <p><strong>Rebecca Isaboke, a.k.a., Becky</strong>, founder of Becky's ANIME CLUB</p>
+            </div>
+            <div>
+                <h3>Menu</h3>
+                <a href="#search-section">Search</a>
+                <a href="#votes-section">Votes</a>
+                <a href="#shelf-section">My Shelf</a>
+            </div>
+        </div>
+        <div class="copyright">Anime data from Kitsu API</div>
+    </footer>
     <script>
         const searchBox = document.getElementById("search-box");
         const searchButton = document.getElementById("search-button");
@@ -447,6 +639,27 @@
         });
         votesButton.addEventListener("click", loadVotes);
         shelfButton.addEventListener("click", loadShelf);
+        const sparkleColors = ["#E8457A", "#ff8fb8", "#ffc2d9", "#ffd700"];
+
+        document.addEventListener("mousemove", function (event) {
+            const sparkle = document.createElement("span");
+            sparkle.className = "sparkle";
+            sparkle.textContent = "\u2726";
+
+            const offsetX = Math.random() * 12 - 6;
+            const offsetY = Math.random() * 12 - 6;
+            sparkle.style.left = (event.clientX + offsetX) + "px";
+            sparkle.style.top = (event.clientY + offsetY) + "px";
+
+            const pick = Math.floor(Math.random() * sparkleColors.length);
+            sparkle.style.color = sparkleColors[pick];
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(function () {
+                sparkle.remove();
+            }, 800);
+        });
     </script>
 </body>
 </html>
